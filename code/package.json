@@ -1,5 +1,5 @@
 {
-  "name": "hardhat",
+  "name": "42-tokenizer",
   "version": "1.0.0",
   "type": "module",
   "devDependencies": {
