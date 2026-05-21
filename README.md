@@ -5,86 +5,79 @@
 ![ERC20](https://img.shields.io/badge/ERC20-376F4F?style=for-the-badge&logo=ethereum&logoColor=white)
 
 ![Solidity](https://img.shields.io/badge/Solidity-363636?style=for-the-badge&logo=solidity&logoColor=white)
-![Hardhat](https://img.shields.io/badge/Hardhat-FFF100?style=for-the-badge&logo=hardhat&logoColor=black)
 ![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-4E5EE4?style=for-the-badge&logo=openzeppelin&logoColor=white)
-![BSC](https://img.shields.io/badge/BSC%20Testnet-F3BA2F?style=for-the-badge&logo=binance&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 
-> 42 School project: ERC-20 token on BSC with Hardhat
+> 42 School project: ERC-20 token with capped supply and multisig-controlled minting
 
-## 🎯 Overview
+## Overview
 
-This 42 school project guides you through creating and deploying an ERC-20 token (`TK42`) on the BNB Smart Chain Testnet using Solidity and Hardhat. The project covers smart contract development, testing, deployment, and documentation.
+This repository contains a 42 "Tokenizer" project implementation: a custom ERC-20 token (`PieceOr42`) and a multisig mint controller (`OrdreForgerons42`).
 
-**Project deliverables:**
-- 📝 ERC-20 token contract (OpenZeppelin)
-- 🧪 Unit tests with Chai/Ethers
-- 🚀 Deployment to BSC Testnet
-- 📄 Whitepaper & documentation
+The subject requirements are in `tokenizer.txt` (also available as `tokenizer.en.subject.pdf`).
 
-## 📦 Tech Stack
+**Project deliverables (per subject):**
+- Smart contract code in `code/`
+- Deployment notes in `deployment/`
+- Documentation in `documentation/`
 
-| Component | Technology |
-|-----------|------------|
-| **Language** | Solidity ^0.8.20 |
-| **Framework** | Hardhat + TypeScript |
-| **Standard** | ERC-20 (OpenZeppelin) |
-| **Network** | BSC Testnet |
-| **Access** | Ownable (OpenZeppelin) |
+## Tech Stack
 
-## 📋 Quick Nav
+| Component        | Technology             |
+| ---------------- | ---------------------- |
+| **Language**     | Solidity ^0.8.27       |
+| **Libraries**    | OpenZeppelin Contracts |
+| **Standard**     | ERC-20                 |
+| **Target chain** | Ethereum Sepolia       |
 
-- [Requirements](#-requirements)
-- [Structure](#-structure)
-- [Getting Started](#-getting-started)
-- [Docs](#-documentation)
-
-## ⚙️ Requirements
-
-- Node.js (v18+)
-- pnpm (or npm)
-- BSC Testnet wallet + tBNB
-- Basic Solidity knowledge
-
-## 🗂️ Structure
+## Structure
 
 ```
-code/
-├── contracts/     → Solidity contracts (Token42.sol)
-├── test/          → Unit tests
-├── ignition/      → Deployment modules
-└── hardhat.config.ts
-
-deployment/        → Deploy scripts
-documentation/     → Whitepaper, guides, security
+.
+├── code/                          Smart contract source
+│   ├── PieceOr42.sol              ERC-20 token (PO42)
+│   └── MintMultisig42.sol         Multisig mint controller
+├── deployment/                    Deployment guide
+│   └── how-to-deploy.md
+├── documentation/                 Project documentation
+│   ├── glossary.md                Solidity/EVM glossary
+│   ├── multisig.md                Multisig architecture
+│   └── token.md                   Token specification
+├── scripts/                       Deployment scripts (TBD)
+├── test/                          Unit tests (TBD)
+├── tokenizer.en.subject.pdf       Original subject PDF
+├── tokenizer.txt                  Subject plain-text extract
+└── todo.md                        Project checklist
 ```
 
-## 🚀 Getting Started
+## Requirements
 
-```bash
-# Install dependencies
-cd code
-pnpm install
+- Solidity compiler (0.8.27+)
+- EVM wallet (e.g. MetaMask) with Sepolia ETH for deployment
+- Basic Solidity / EVM knowledge
 
-# Run tests
-npx hardhat test
+## Getting Started
 
-# Deploy to BSC Testnet
-npx hardhat run ../deployment/deploy.js --network bsctestnet
-```
+1. Deploy `PieceOr42` with a recipient address and an initial owner (multisig or EOA).
+2. Deploy `OrdreForgerons42` with owner list, required confirmations, and token address.
+3. Transfer token ownership to the multisig via `transferOwnership()`.
+4. Submit and approve mint requests through the multisig.
 
-## 📄 Documentation
+See `deployment/how-to-deploy.md` for a detailed walkthrough.
 
-- [Whitepaper](documentation/whitepaper.md)
-- [Architecture](documentation/architecture.md)
-- [Security](documentation/security.md)
-- [User Guide](documentation/user-guide.md)
-- [Deployment Guide](documentation/deployment-guide.md)
+## Documentation
 
-## 📄 License
+- [Glossary (Solidity/EVM)](documentation/glossary.md)
+- [Token spec: PieceOr42](documentation/token.md)
+- [Multisig: OrdreForgerons42](documentation/multisig.md)
+
+## Deployed Contracts (testnet)
+
+- **Network:** Ethereum Sepolia testnet
+
+- **PieceOr42 (ERC‑20 token)**
+  - Address: *0xcaABb25590183CE06Ec1E663C4E25B99719Fa14a*
+  - Explorer: *[Blockscout](https://eth-sepolia.blockscout.com/address/0xcaABb25590183CE06Ec1E663C4E25B99719Fa14a?tab=contract_code)*
+
+## License
 
 This project is part of the 42 School curriculum.
-
----
-
-**Note:** Ensure you have tBNB for gas fees before deploying to BSC Testnet.
