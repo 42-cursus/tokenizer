@@ -17,6 +17,7 @@
 ## Gas and failures
 
 - **Gas**: unit that measures computation and storage. You pay `gasUsed * gasPrice` in ETH.
+- **Gwei**: denomination of ETH equal to 10⁻⁹ ETH (one-billionth). Gas prices are commonly quoted in gwei (e.g. `30 gwei` means 30 × 10⁻⁹ ETH per gas unit).
 - **Revert**: abort execution and undo all state changes done in that call.
 - **`require(condition, "reason")`**: if `condition` is false, execution reverts and the reason is surfaced (when available).
 
