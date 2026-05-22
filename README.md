@@ -75,8 +75,12 @@ See `deployment/how-to-deploy.md` for a detailed walkthrough.
 - **Network:** Ethereum Sepolia testnet
 
 - **PieceOr42 (ERC‑20 token)**
-  - Address: *0xcaABb25590183CE06Ec1E663C4E25B99719Fa14a*
+  - Address: `0xcaABb25590183CE06Ec1E663C4E25B99719Fa14a`
   - Explorer: *[Blockscout](https://eth-sepolia.blockscout.com/address/0xcaABb25590183CE06Ec1E663C4E25B99719Fa14a?tab=contract_code)*
+
+- **OrdreForgerons42 (multisig)**
+  - Address: `0xBB17f3462463d0C244F8590D18918d940F9f7529`
+  - Explorer: *[Blockscout](https://eth-sepolia.blockscout.com/address/0xBB17f3462463d0C244F8590D18918d940F9f7529?tab=contract)*
 
 ## License
 
