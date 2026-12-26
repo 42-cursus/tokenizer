@@ -1,13 +1,8 @@
-# Tokenizer (42 Web3)
+# tokenizer
 
-![42 School](https://img.shields.io/badge/School%20project-000000?style=for-the-badge&logo=42&logoColor=white)
-![Web3](https://img.shields.io/badge/Web3-F7931A?style=for-the-badge&logo=web3dotjs&logoColor=white)
-![ERC20](https://img.shields.io/badge/ERC20-376F4F?style=for-the-badge&logo=ethereum&logoColor=white)
+> ERC-20 token with capped supply and multisig-controlled minting.
 
-![Solidity](https://img.shields.io/badge/Solidity-363636?style=for-the-badge&logo=solidity&logoColor=white)
-![OpenZeppelin](https://img.shields.io/badge/OpenZeppelin-4E5EE4?style=for-the-badge&logo=openzeppelin&logoColor=white)
-
-> 42 School project: ERC-20 token with capped supply and multisig-controlled minting
+42 school project (cursus).
 
 ## Overview
 
@@ -20,7 +15,7 @@ The subject requirements are in `tokenizer.txt` (also available as `tokenizer.en
 - Deployment notes in `deployment/`
 - Documentation in `documentation/`
 
-## Tech Stack
+### Tech Stack
 
 | Component        | Technology             |
 | ---------------- | ---------------------- |
@@ -42,20 +37,19 @@ The subject requirements are in `tokenizer.txt` (also available as `tokenizer.en
 │   ├── glossary.md                Solidity/EVM glossary
 │   ├── multisig.md                Multisig architecture
 │   └── token.md                   Token specification
-├── scripts/                       Deployment scripts (TBD)
-├── test/                          Unit tests (TBD)
 ├── tokenizer.en.subject.pdf       Original subject PDF
-├── tokenizer.txt                  Subject plain-text extract
-└── todo.md                        Project checklist
+└── tokenizer.txt                  Subject plain-text extract
 ```
 
-## Requirements
+## Build / Setup
+
+### Requirements
 
 - Solidity compiler (0.8.27+)
 - EVM wallet (e.g. MetaMask) with Sepolia ETH for deployment
 - Basic Solidity / EVM knowledge
 
-## Getting Started
+## Usage
 
 1. Deploy `PieceOr42` with a recipient address and an initial owner (multisig or EOA).
 2. Deploy `OrdreForgerons42` with owner list, required confirmations, and token address.
